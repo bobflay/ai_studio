@@ -11,6 +11,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(UserSeeder::class);
+
         // A realistic seed mirroring the creator's actual content lanes.
         $topics = [
             [

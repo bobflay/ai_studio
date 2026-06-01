@@ -20,7 +20,16 @@
                     <a href="{{ route('dashboard') }}" class="text-sm hover:text-white {{ request()->routeIs('dashboard') ? 'text-white' : 'text-slate-300' }}">Dashboard</a>
                     <a href="{{ route('topics.index') }}" class="text-sm hover:text-white {{ request()->routeIs('topics.*') ? 'text-white' : 'text-slate-300' }}">Topics</a>
                 </div>
-                <span class="text-xs text-slate-400">AI video pipeline control plane</span>
+                <div class="flex items-center gap-4">
+                    <span class="hidden text-xs text-slate-400 sm:inline">AI video pipeline control plane</span>
+                    @auth
+                        <span class="text-xs text-slate-300">{{ auth()->user()->name }}</span>
+                        <form method="POST" action="{{ route('logout') }}">
+                            @csrf
+                            <button type="submit" class="text-sm text-slate-300 hover:text-white">Sign out</button>
+                        </form>
+                    @endauth
+                </div>
             </div>
         </div>
     </nav>
